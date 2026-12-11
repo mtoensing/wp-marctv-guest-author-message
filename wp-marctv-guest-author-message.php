@@ -4,7 +4,7 @@
  * Description: Displays a message if USP guest author is found on the post
  * Plugin URI:  https://marc.tv
  * Version:     0.4.1
- * Tested up to: 7.0
+ * Tested up to: 7.2
  * Text Domain: guest-author-message
  * Domain Path: /languages
  * GitHub Plugin URI: mtoensing/wp-marctv-guest-author-message
