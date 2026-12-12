@@ -4,12 +4,15 @@
  * Description: Displays a message if USP guest author is found on the post
  * Plugin URI:  https://marc.tv
  * Version:     0.4.1
- * Tested up to: 7.2
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: guest-author-message
- * Domain Path: /languages
  * GitHub Plugin URI: mtoensing/wp-marctv-guest-author-message
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 function marctv_wgam_add_info($content) {
 
@@ -20,7 +23,7 @@ function marctv_wgam_add_info($content) {
 		$name =  get_post_meta( $post_id, 'user_submit_name', true );
 		$html = '';
 		$html .= '<p class="warning">';
-		$html .= '<strong>Hinweis:</strong> Dieser Gastartikel stammt von ' . $name . ' und wurde nicht von <a href="https://marc.tv/marc-toensing/">Marc</a> geschrieben.';
+		$html .= '<strong>Hinweis:</strong> Dieser Gastartikel stammt von ' . esc_html( $name ) . ' und wurde nicht von <a href="https://marc.tv/marc-toensing/">Marc</a> geschrieben.';
 		$html .= '</p>';
 
 		return $html . $content;
